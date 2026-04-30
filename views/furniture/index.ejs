@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furniture List - Furniture App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="page-body">
+    <% if (success && success.length) { %>
+      <div class="flash success"><%= success %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error"><%= error %></div>
+    <% } %>
+    <section class="page-header">
+      <div>
+        <h1>Furniture List</h1>
+        <p>Read, show, edit, and delete furniture items.</p>
+      </div>
+      <% if (currentUser) { %>
+        <a class="button" href="/furniture/new">Add New Furniture</a>
+      <% } else { %>
+        <span class="help-text">Login to add or update furniture.</span>
+      <% } %>
+    </section>
+    <section class="grid-list">
+      <% if (furnitures.length === 0) { %>
+        <div class="card empty-state">
+          <p>No furniture items yet. Add some from the button above.</p>
+        </div>
+      <% } %>
+      <% furnitures.forEach(item => { %>
+        <article class="card">
+          <img src="<%= item.image %>" alt="<%= item.furnitureName %>" />
+          <div class="card-body">
+            <h3><%= item.furnitureName %></h3>
+            <p>Price: $<%= item.price.toFixed(2) %></p>
+            <p>Created: <%= item.createdAt.toLocaleDateString() %></p>
+            <div class="card-actions">
+              <a class="button button-small" href="/furniture/<%= item._id %>">Show</a>
+              <% if (currentUser) { %>
+                <a class="button button-small" href="/furniture/<%= item._id %>/edit">Edit</a>
+                <a class="button button-small button-danger" href="/furniture/<%= item._id %>/delete">Delete</a>
+              <% } %>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

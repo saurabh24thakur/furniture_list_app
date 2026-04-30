@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furniture App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main class="page-body">
+    <% if (success && success.length) { %>
+      <div class="flash success"><%= success %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error"><%= error %></div>
+    <% } %>
+    <section class="hero">
+      <h1>Furniture management with EJS backend</h1>
+      <p>Create, view, update, and delete furniture items with authenticated sessions.</p>
+      <div class="hero-actions">
+        <a class="button" href="/furniture">View Furniture</a>
+        <% if (!currentUser) { %>
+          <a class="button button-secondary" href="/register">Register</a>
+        <% } %>
+      </div>
+    </section>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

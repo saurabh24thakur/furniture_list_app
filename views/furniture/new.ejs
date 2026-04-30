@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Furniture - Furniture App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="page-body">
+    <% if (success && success.length) { %>
+      <div class="flash success"><%= success %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error"><%= error %></div>
+    <% } %>
+    <section class="form-card">
+      <h2>Add New Furniture</h2>
+      <form action="/furniture" method="POST" class="form-grid">
+        <label>
+          Furniture Name
+          <input type="text" name="furnitureName" required />
+        </label>
+        <label>
+          Price
+          <input type="number" name="price" step="0.01" min="0" required />
+        </label>
+        <label>
+          Image URL
+          <input type="text" name="image" required />
+        </label>
+        <button class="button" type="submit">Save Furniture</button>
+      </form>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
